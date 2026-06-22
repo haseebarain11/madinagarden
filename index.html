@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madina Garden | Premium Housing Society Jaranwala</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #061108;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* 1. INTRO LOGO SCREEN (As Seen in Video End) */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #124323; /* Original Madina Garden Brand Green */
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .logo-wrapper {
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-icon {
+            font-size: 80px;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .logo-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo-sub {
+            font-size: 16px;
+            color: #e2e2e2;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        /* 2. PREMIUM HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(6, 17, 8, 0.8), rgba(6, 17, 8, 0.95)), 
+                        url('https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .discount-tag {
+            background: linear-gradient(135deg, #d32f2f, #f57c00);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(211, 47, 47, 0.5);
+            animation: bounce 2s infinite;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #2e7d32;
+            text-shadow: 0 0 20px rgba(46, 125, 50, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: #cccccc;
+            max-width: 800px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* 3. PLOTS & FEATURES SECTION (Video Details) */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 60px 0 20px 0;
+            color: #ffffff;
+        }
+
+        .section-title span {
+            color: #2e7d32;
+        }
+
+        .grid-container {
+            max-width: 1200px;
+            margin: 0 auto 80px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: rgba(18, 43, 25, 0.4);
+            border: 1px solid rgba(46, 125, 50, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: #4caf50;
+            background: rgba(18, 43, 25, 0.7);
+            box-shadow: 0 15px 35px rgba(76, 175, 80, 0.2);
+        }
+
+        .info-card i {
+            font-size: 50px;
+            color: #4caf50;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #b0bec5;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* 4. SECTIONS SPECIFIC TO VIDEO (Gas & Location) */
+        .highlight-banner {
+            background: linear-gradient(rgba(18, 43, 25, 0.9), rgba(6, 17, 8, 0.95)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200');
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(46, 125, 50, 0.2);
+            border-bottom: 1px solid rgba(46, 125, 50, 0.2);
+        }
+
+        .banner-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .banner-content h2 {
+            font-size: 2.5rem;
+            color: #4caf50;
+            margin-bottom: 20px;
+        }
+
+        .banner-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        /* 5. FOOTER & CONTACT (From Video Screen) */
+        footer {
+            background-color: #030a04;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 2px solid #124323;
+        }
+
+        .footer-logo {
+            font-size: 40px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .footer-title {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            font-size: 1.2rem;
+            color: #cfd8dc;
+        }
+
+        .contact-item i {
+            color: #4caf50;
+            margin-right: 10px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="logo-wrapper">
+            <i class="fa-solid fa-building-high logo-icon"></i>
+            <div class="logo-title">Madina Garden</div>
+            <div class="logo-sub">SOCIETY</div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="discount-tag animate__animated animate__zoomIn">
+            <i class="fa-solid fa-fire"></i> Limited Offer: 1 Lac/Marla Discount!
+        </div>
+        <h1 class="animate__animated animate__fadeInDown">Invest In Your <span>Future</span></h1>
+        <p class="animate__animated animate__fadeInUp">Welcome to Madina Garden Society, located at the prime location of Islampura Bypass Road, Jaranwala. A completely secure, beautifully designed, and highly secure living community.</p>
+    </section>
+
+    <h2 class="section-title">Premium <span>Society Features</span></h2>
+    <div class="grid-container">
+        
+        <div class="info-card">
+            <i class="fa-solid fa-fire-flame-simple"></i>
+            <h3>Sui Gas Approved</h3>
+            <p>As highlighted, recent installation work has officially started on-site. This significantly boosts the plot value instantly.</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>100% Underground Electricity</h3>
+            <p>Uninterrupted power supply with a modern underground electricity wiring structure setup for a clean look.</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3>Immediate Plot Possession</h3>
+            <p>No waiting lists! Get immediate possession of your premium residential or commercial plots upon booking.</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-tree"></i>
+            <h3>Lush Green Parks</h3>
+            <p>Fully developed eco-friendly family parks, walkways, and wide secure play areas designed specifically for children.</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-mosque"></i>
+            <h3>Grand Jamia Mosque</h3>
+            <p>A beautiful architectural masterpiece. Central Grand Mosque with complete modern amenities within walking distance.</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-road"></i>
+            <h3>Wide Main Boulevard</h3>
+            <p>Spacious, fully paved wide roads with elegant green belts and bright modern streetlights everywhere.</p>
+        </div>
+
+    </div>
+
+    <section class="highlight-banner">
+        <div class="banner-content">
+            <h2><i class="fa-solid fa-shield-halved"></i> 100% Safe & Secure Investment</h2>
+            <p>Madina Garden Jaranwala is a fully developed society. With amenities like gas, electricity, security gates, and an active community already living, it represents the best and safest real estate investment opportunity in the city today.</p>
+        </div>
+    </section>
+
+    <footer>
+        <i class="fa-solid fa-building-high footer-logo"></i>
+        <div class="footer-title">MADINA GARDEN SOCIETY</div>
+        
+        <div class="contact-grid">
+            <div class="contact-item"><i class="fa-solid fa-location-dot"></i> Islampura Bypass Road, Jaranwala</div>
+            <div class="contact-item"><i class="fa-solid fa-phone"></i> 0300-8661383</div>
+            <div class="contact-item"><i class="fa-solid fa-phone"></i> 0301-7275221</div>
+            <div class="contact-item"><i class="fa-solid fa-phone"></i> 0300-7265239</div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 2500); // Intro screen transitions out beautifully after 2.5 seconds
+        });
+    </script>
+</body>
+</html>
